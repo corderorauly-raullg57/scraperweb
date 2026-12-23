@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extractor Web Estructurado IA | Extrae datos de cualquier web en segundos</title>
+<meta name="description" content="App gratuita para Windows que convierte cualquier página web en datos ordenados: Tabla, JSON, CSV o Markdown. Usa IA local (Ollama) o en la nube. Descárgala hoy.">
+<meta property="og:title" content="Extractor Web Estructurado IA">
+<meta property="og:description" content="¿Necesitas datos de una web? ¡Extráelos en segundos! Tabla, JSON, CSV y Markdown.">
+<meta property="og:image" content="portada.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul-oscuro:#0a1628; --azul-medio:#0f2240; --azul-claro:#1e3a5f;
+  --amarillo:#ffd60a; --verde:#16a34a; --verde-oscuro:#0d7a35;
+  --blanco:#f5f8ff; --gris:#b8c4d9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',Arial,sans-serif;background:var(--azul-oscuro);color:var(--blanco);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block;border-radius:12px}
+a{text-decoration:none;color:inherit}
+.container{max-width:1150px;margin:auto;padding:0 20px}
+section{padding:70px 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-bottom:12px;text-align:center}
+h2 span{color:var(--amarillo)}
+.sub{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 45px}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,22,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-box{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1150px;margin:auto}
+.logo{font-weight:800;font-size:1.15rem}
+.logo b{color:var(--amarillo)}
+.menu{display:flex;gap:26px;font-size:.92rem}
+.menu a:hover{color:var(--amarillo)}
+.btn-nav{background:var(--verde);padding:9px 18px;border-radius:30px;font-weight:600}
+.btn-nav:hover{background:var(--verde-oscuro);color:#fff!important}
+.hamburguesa{display:none;font-size:1.7rem;cursor:pointer;background:none;border:none;color:#fff}
+
+.hero{background:radial-gradient(circle at 20% 30%,#12305e 0%,var(--azul-oscuro) 60%);padding-top:50px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:45px;align-items:center}
+.badge{display:inline-block;background:rgba(255,214,10,.15);color:var(--amarillo);border:1px solid var(--amarillo);padding:6px 16px;border-radius:30px;font-size:.85rem;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:800;line-height:1.2}
+.hero h1 em{color:var(--amarillo);font-style:normal}
+.hero p{color:var(--gris);margin:18px 0 28px;font-size:1.05rem}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:34px;font-weight:700;font-size:1rem;transition:.25s;cursor:pointer;border:none}
+.btn-descarga{background:linear-gradient(135deg,var(--verde),var(--verde-oscuro));color:#fff;box-shadow:0 8px 22px rgba(22,163,74,.4)}
+.btn-descarga:hover{transform:translateY(-3px)}
+.btn-wa{background:#25D366;color:#fff}
+.btn-wa:hover{transform:translateY(-3px)}
+.hero-img img{box-shadow:0 20px 50px rgba(0,0,0,.5);border:2px solid rgba(255,214,10,.35)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:55px}
+.stat{background:var(--azul-medio);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:20px;text-align:center}
+.stat b{font-size:1.6rem;color:var(--amarillo);display:block}
+.stat span{font-size:.85rem;color:var(--gris)}
+
+.alt{background:var(--azul-medio)}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.lista{list-style:none;margin-top:10px}
+.lista li{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+.ico{min-width:46px;height:46px;border-radius:12px;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.4);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.lista b{display:block}
+.lista small{color:var(--gris)}
+
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.paso{background:var(--azul-medio);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px;position:relative;transition:.3s}
+.paso:hover{transform:translateY(-6px);border-color:var(--amarillo)}
+.num{position:absolute;top:-18px;left:24px;width:42px;height:42px;border-radius:50%;background:var(--amarillo);color:#000;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.paso h3{margin:14px 0 8px;font-size:1.1rem}
+.paso p{color:var(--gris);font-size:.93rem}
+
+.formatos-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.chip{background:var(--azul-claro);border:1px solid rgba(255,255,255,.15);padding:10px 18px;border-radius:30px;font-weight:600;font-size:.9rem}
+
+.tuto-item{background:var(--azul-medio);border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.tuto-item summary{padding:18px 22px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none}
+.tuto-item summary::-webkit-details-marker{display:none}
+.tuto-item summary::after{content:"+";font-size:1.5rem;color:var(--amarillo);transition:.3s}
+.tuto-item[open] summary::after{transform:rotate(45deg)}
+.tuto-item .cuerpo{padding:0 22px 20px;color:var(--gris);font-size:.95rem}
+.tuto-item ol,.tuto-item ul{margin:10px 0 0 20px}
+.tuto-item li{margin-bottom:8px}
+code{background:#000;color:var(--amarillo);padding:2px 8px;border-radius:6px;font-size:.88rem}
+.caja{background:rgba(255,214,10,.08);border-left:4px solid var(--amarillo);padding:14px 18px;border-radius:8px;margin-top:14px;font-size:.9rem}
+
+.tabla-wrap{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)}
+table{width:100%;border-collapse:collapse;min-width:600px;background:var(--azul-medio)}
+th{background:var(--azul-claro);text-align:left;padding:14px 18px;font-size:.9rem}
+td{padding:13px 18px;border-top:1px solid rgba(255,255,255,.07);font-size:.9rem;color:var(--gris)}
+td:first-child{color:var(--blanco);font-weight:600}
+
+.descarga{background:linear-gradient(135deg,#0d3b1e 0%,var(--azul-oscuro) 70%);text-align:center;border-top:2px solid var(--amarillo)}
+.descarga h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.btn-grande{font-size:1.2rem;padding:18px 44px;margin-top:10px}
+.nota{color:var(--gris);font-size:.88rem;margin-top:16px}
+
+.contacto-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:800px;margin:auto}
+.c-contacto{background:var(--azul-medio);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:30px;text-align:center;transition:.3s}
+.c-contacto:hover{transform:translateY(-5px);border-color:var(--amarillo)}
+.c-contacto .ico{margin:0 auto 14px;width:56px;height:56px;font-size:1.6rem}
+.c-contacto a{color:var(--amarillo);font-weight:600}
+
+footer{background:#050d1a;padding:35px 0;text-align:center;font-size:.9rem;color:var(--gris);border-top:1px solid rgba(255,255,255,.08)}
+footer b{color:var(--amarillo)}
+
+.wa-float{position:fixed;bottom:22px;right:22px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.9rem;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:200;animation:pulso 2s infinite}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-grid,.feature-grid,.formatos-grid{grid-template-columns:1fr}
+  .pasos{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--azul-medio);flex-direction:column;padding:20px;gap:16px}
+  .menu.abierto{display:flex}
+  .hamburguesa{display:block}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-box">
+    <div class="logo">🌐 Extractor Web <b>IA</b></div>
+    <div class="menu" id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#tutorial">Tutorial</a>
+      <a href="#formatos">Formatos</a>
+      <a href="#problemas">Ayuda</a>
+      <a class="btn-nav" href="#descarga">⬇ Descargar</a>
+    </div>
+    <button class="hamburguesa" onclick="document.getElementById('menu').classList.toggle('abierto')">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">⚡ Para Windows · Sin saber programar</span>
+        <h1>¿Necesitas datos de una web?<br><em>¡Extráelos en segundos!</em></h1>
+        <p>Convierte cualquier página web, HTML o texto en información ordenada, lista para copiar en <b>Tabla, JSON, CSV o Markdown</b>. Impulsado por Inteligencia Artificial, gratis y en tu PC.</p>
+        <div class="ctas">
+          <a class="btn btn-descarga" href="https://mega.nz/file/qgRmjDgC#aZOMSof_c9hqmRUSus_NBAfnBmv58flUK9YvEEaaRc8" target="_blank" rel="noopener">⬇ Descargar la App</a>
+          <a class="btn btn-wa" href="https://wa.me/5355081288?text=Hola%20Ra%C3%BAl%2C%20vi%20la%20web%20del%20Extractor%20Web%20IA%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="portada.jpg" alt="Extractor Web Estructurado IA - extrae datos de webs en segundos" class="reveal">
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>4</b><span>Formatos de salida</span></div>
+      <div class="stat"><b>2</b><span>Motores de IA (Ollama + FreeLLMAPI)</span></div>
+      <div class="stat"><b>100%</b><span>En tu PC · Privado</span></div>
+      <div class="stat"><b>0</b><span>Conocimiento de código</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="funciones" class="alt">
+  <div class="container">
+    <h2>De páginas web a <span>datos organizados</span></h2>
+    <p class="sub">Una sola herramienta para las tareas que más tiempo te roban en internet.</p>
+    <div class="feature-grid">
+      <ul class="lista reveal">
+        <li><div class="ico">🤝</div><div><b>Encuentra Negocios y Contactos</b><small>Extrae nombres, teléfonos, emails y direcciones de directorios y páginas comerciales.</small></div></li>
+        <li><div class="ico">🛒</div><div><b>Descubre Productos y Precios</b><small>Monitorea tiendas online y obtén listas ordenadas de productos con sus precios.</small></div></li>
+        <li><div class="ico">📰</div><div><b>Obtén Artículos y Resúmenes</b><small>Convierte blogs y noticias en resúmenes limpios para tus informes.</small></div></li>
+        <li><div class="ico">🔗</div><div><b>Reúne Enlaces y Recursos</b><small>Recopila URLs y recursos de cualquier página en segundos.</small></div></li>
+      </ul>
+      <div class="reveal">
+        <img src="funciones.jpg" alt="Interfaz del Extractor Web IA con plantillas rápidas">
+        <div class="caja">💡 <b>Plantillas rápidas en un clic:</b> Negocios/Contactos, Productos/Precios, Artículo/Resumen y Enlaces/Recursos. O escribe tu propia instrucción.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pasos">
+  <div class="container">
+    <h2>Funciona en <span>3 simples pasos</span></h2>
+    <p class="sub">Sin configuraciones complicadas. Doble clic y a extraer.</p>
+    <div class="pasos">
+      <div class="paso reveal"><div class="num">1</div><h3>📥 Ingresa la fuente</h3><p>Pega una <b>URL</b> o usa la pestaña <b>"Pegar HTML / Texto"</b> si la web bloquea descargas. Activa Playwright para tiendas modernas con JavaScript.</p></div>
+      <div class="paso reveal"><div class="num">2</div><h3>🧠 La IA procesa</h3><p>Elige una plantilla o define tus <b>campos exactos</b> (ej: nombre, precio, telefono, email, url) y pulsa <b>"Extraer datos estructurados"</b>.</p></div>
+      <div class="paso reveal"><div class="num">3</div><h3>📊 Copia o descarga</h3><p>Revisa el resultado en Tabla y expórtalo a <b>JSON, CSV o Markdown</b> con un clic. Listo para Excel, Google Sheets o tus automatizaciones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="formatos" class="alt">
+  <div class="container">
+    <h2>Tu información lista para <span>Excel, JSON y más</span></h2>
+    <div class="formatos-grid">
+      <div class="reveal">
+        <p style="color:var(--gris)">Cada vista muestra los <b>mismos datos</b> en el formato que necesites, con botones de <b>Copiar</b> y <b>Descargar</b>:</p>
+        <div class="chips">
+          <span class="chip">📋 Tabla — revisión visual</span>
+          <span class="chip">{ } JSON — APIs y código</span>
+          <span class="chip">📗 CSV — Excel / Sheets</span>
+          <span class="chip">Ⓜ Markdown — Notion e informes</span>
+        </div>
+        <div class="caja">🔌 <b>¿Automatizas?</b> Mientras la app esté abierta, puedes enviar peticiones <code>POST</code> a <code>http://127.0.0.1:8080/api/extract</code> desde tus scripts o bots.</div>
+      </div>
+      <div class="reveal">
+        <img src="formatos.jpg" alt="Exportación a CSV, JSON, Markdown y Tabla">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tutorial">
+  <div class="container">
+    <h2>Guía de uso <span>paso a paso</span></h2>
+    <p class="sub">Todo lo que necesitas para instalar, configurar y dominar el Extractor Web Estructurado IA.</p>
+
+    <details class="tuto-item reveal">
+      <summary>📌 Requisitos previos</summary>
+      <div class="cuerpo">
+        <ul>
+          <li><b>Python</b> instalado en Windows (marca la casilla <code>Add Python to PATH</code> al instalar).</li>
+          <li>Al menos un motor de IA: <b>Ollama</b> (recomendado, local y gratis, con un modelo como <code>qwen2.5:7b</code>) o <b>FreeLLMAPI</b> (API compatible con OpenAI).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="tuto-item reveal">
+      <summary>🚀 Cómo iniciar la aplicación</summary>
+      <div class="cuerpo">
+        <ol>
+          <li>Entra a tu carpeta <code>Extractor-Web-IA</code>.</li>
+          <li>Haz <b>doble clic</b> en <code>iniciar.bat</code>.</li>
+          <li>La primera vez creará el entorno virtual, instalará dependencias y descargará Chromium para Playwright (si no quieres esperar, pulsa <code>Ctrl + C</code>; el modo HTTP rápido seguirá funcionando).</li>
+          <li>Se abrirá la ventana negra <code>ExtractorWebIA</code> — <b>déjala abierta</b> mientras usas la app.</li>
+          <li>En segundos se abre tu navegador en <code>http://127.0.0.1:8080</code>.</li>
+        </ol>
+        <div class="caja">⚠️ Si cierras la ventana negra o pulsas <code>Ctrl + C</code>, la aplicación se apaga.</div>
+      </div>
+    </details>
+
+    <details class="tuto-item reveal">
+      <summary>🧠 Activar Ollama y FreeLLMAPI (primera vez)</summary>
+      <div class="cuerpo">
+        <ol>
+          <li>Pulsa <b>"Activar Ollama"</b> o <b>"Activar FreeLLMAPI"</b> según lo que quieras usar.</li>
+          <li>Espera unos segundos y pulsa <b>"Actualizar estado"</b> si no se pone en verde.</li>
+          <li>Marca ☑ <i>Recordar y activar Ollama al abrir</i> y ☑ <i>Recordar y activar FreeLLMAPI al abrir</i>.</li>
+          <li>Pulsa <b>"Guardar configuración"</b>. Tus ajustes quedan en <code>config.json</code> y los motores se activarán solos cada vez.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="tuto-item reveal">
+      <summary>🔍 Cómo extraer datos (URL o HTML copiado)</summary>
+      <div class="cuerpo">
+        <p><b>Opción A — Desde URL:</b> pega la dirección web. Si la página es una tienda moderna o carga con JavaScript y sale vacío, marca ☑ <i>Usar Playwright</i>.</p>
+        <p style="margin-top:10px"><b>Opción B — Pegar HTML/Texto:</b> si la web bloquea descargas, ábrela en tu navegador, copia el contenido (o "Ver código fuente") y pégalo en la pestaña <i>Pegar HTML / Texto</i>.</p>
+        <p style="margin-top:10px">Luego elige una <b>plantilla rápida</b> o escribe tu instrucción, define los <b>campos exactos</b> separados por comas (ej: <code>nombre, precio, telefono, email, url</code>) y pulsa <b>"Extraer datos estructurados"</b>.</p>
+      </div>
+    </details>
+
+    <details class="tuto-item reveal">
+      <summary>📤 Copiar o descargar resultados</summary>
+      <div class="cuerpo">
+        <ul>
+          <li><b>Copiar vista:</b> copia al portapapeles lo que estés viendo.</li>
+          <li><b>Descargar JSON:</b> guarda <code>extraccion.json</code>.</li>
+          <li><b>Descargar CSV:</b> guarda <code>extraccion.csv</code> para Excel o Google Sheets.</li>
+          <li><b>Markdown:</b> ideal para pegar en Notion o informes.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="tuto-item reveal">
+      <summary>🔌 Usar la app desde otros programas (API local)</summary>
+      <div class="cuerpo">
+        <p>Con la app abierta, envía un <code>POST</code> a <code>http://127.0.0.1:8080/api/extract</code> con este cuerpo:</p>
+        <pre style="background:#000;padding:14px;border-radius:8px;overflow-x:auto;margin-top:10px;font-size:.85rem;color:var(--amarillo)">{
+  "url": "https://ejemplo.com/productos",
+  "prompt": "Extrae nombre y precio de cada producto",
+  "fields": ["nombre", "precio"],
+  "use_playwright": false
+}</pre>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="problemas" class="alt">
+  <div class="container">
+    <h2>Solución de <span>problemas comunes</span></h2>
+    <p class="sub">Si algo no funciona como esperas, revisa esta tabla antes de escribirme.</p>
+    <div class="tabla-wrap reveal">
+      <table>
+        <tr><th>Problema</th><th>Qué hacer</th></tr>
+        <tr><td>El navegador no puede conectar</td><td>Revisa que la ventana negra <b>ExtractorWebIA</b> siga abierta y recarga con <code>Ctrl + F5</code>.</td></tr>
+        <tr><td>"Ollama: apagado"</td><td>Pulsa <b>Activar Ollama</b> y espera 5 segundos, o abre Ollama manualmente en tu PC.</td></tr>
+        <tr><td>"FreeLLMAPI: apagado"</td><td>Asegúrate de tener FreeLLMAPI instalado y abierto; la app detecta su configuración automáticamente.</td></tr>
+        <tr><td>Error 422 o contenido vacío</td><td>Activa <b>Usar Playwright</b>. Si sigue fallando, usa la pestaña <b>Pegar HTML / Texto</b>.</td></tr>
+        <tr><td>El modelo no responde JSON válido</td><td>Cambia a un modelo más capaz (<code>qwen2.5:7b</code> o superior) o especifica los <b>Campos exactos</b>.</td></tr>
+        <tr><td>Chromium se descarga muy lento</td><td>Pulsa <code>Ctrl + C</code> para saltarlo y usa el modo HTTP rápido o Pegar HTML / Texto.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="descarga" class="descarga">
+  <div class="container">
+    <h2>Descarga el <span>Extractor Web IA</span></h2>
+    <p class="sub" style="margin-bottom:25px">Empieza hoy a convertir la web en datos útiles. Organización garantizada. 🚀</p>
+    <a class="btn btn-descarga btn-grande" href="https://mega.nz/file/qgRmjDgC#aZOMSof_c9hqmRUSus_NBAfnBmv58flUK9YvEEaaRc8" target="_blank" rel="noopener">⬇ DESCARGAR DESDE MEGA</a>
+    <p class="nota">📦 Archivo para Windows · Ejecuta <code>iniciar.bat</code> tras descomprimir.<br>¿Dudas con la instalación o el uso? Escríbeme directamente 👇</p>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="container">
+    <h2>¿Dudas? <span>Hablemos</span></h2>
+    <p class="sub">Respondo personalmente cada consulta.</p>
+    <div class="contacto-grid">
+      <div class="c-contacto reveal">
+        <div class="ico">💬</div>
+        <b>WhatsApp</b><br>
+        <a href="https://wa.me/5355081288?text=Hola%20Ra%C3%BAl%2C%20tengo%20una%20duda%20sobre%20el%20Extractor%20Web%20IA" target="_blank" rel="noopener">+53 55081288</a>
+      </div>
+      <div class="c-contacto reveal">
+        <div class="ico">✉️</div>
+        <b>Correo</b><br>
+        <a href="mailto:corderorauly@gmail.com">corderorauly@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <b>Extractor Web Estructurado IA</b> — Diseñado y desarrollado por <b>Raúl Cordero García</b>.</p>
+    <p style="margin-top:6px">Contacto: WhatsApp +53 55081288 · corderorauly@gmail.com</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5355081288?text=Hola%20Ra%C3%BAl%2C%20vengo%20de%20la%20web%20del%20Extractor%20Web%20IA" target="_blank" rel="noopener" title="Escríbeme por WhatsApp">💬</a>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('menu').classList.remove('abierto');
+}));
+</script>
+</body>
+</html>
